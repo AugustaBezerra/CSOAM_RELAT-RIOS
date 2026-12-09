@@ -264,10 +264,22 @@ export const DailyForm: React.FC<DailyFormProps> = ({
               <span className="text-gray-400 text-[10px]">(COREN: 385.633)</span>
             </div>
 
-            <div className="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-xl border border-gray-200 shadow-2xs">
+            <div className="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-xl border border-emerald-200 shadow-2xs">
               <span className="text-emerald-700 font-bold">👂 Fonoaudiologia:</span>
-              <span className="text-gray-900 font-medium">Fga. Elise Beatriz</span>
-              <span className="text-gray-400 text-[10px]">(CRFa: 9-2207)</span>
+              <input
+                type="text"
+                list="fonoaudiologia-opcoes"
+                value={report.fonoaudiologia ?? 'Fga. Elise Beatriz'}
+                onChange={(e) => handleMetaChange('fonoaudiologia', e.target.value)}
+                placeholder="Nome da(o) fonoaudióloga(o)"
+                className="text-gray-900 font-medium bg-emerald-50/40 border border-emerald-200/80 rounded-lg px-2 py-0.5 text-[11px] focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/10 min-w-[140px]"
+              />
+              <datalist id="fonoaudiologia-opcoes">
+                <option value="Fga. Elise Beatriz" />
+              </datalist>
+              {(report.fonoaudiologia ?? 'Fga. Elise Beatriz').trim() === 'Fga. Elise Beatriz' && (
+                <span className="text-gray-400 text-[10px]">(CRFa: 9-2207)</span>
+              )}
             </div>
 
             <div className="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-xl border border-gray-200 shadow-2xs">

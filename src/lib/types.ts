@@ -59,6 +59,7 @@ export interface DailyReport {
   responsavel: string;
   turno: string;
   medicoPlantao?: 'dr_cleverson' | 'dra_jessica' | 'ambos' | string;
+  fonoaudiologia?: string;
   status: 'draft' | 'finalized';
   atendimentos: AtendimentosData;
   enfermagem: EnfermagemData;

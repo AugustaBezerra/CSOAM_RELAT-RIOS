@@ -961,8 +961,12 @@ export const MonthlyReportView: React.FC<MonthlyReportViewProps> = ({
                     <span className="leading-normal">Fonoaudiologia</span>
                   </div>
                   <div className="py-2 px-1 text-center flex-1 flex flex-col justify-center">
-                    <div className="font-black text-gray-900 leading-normal text-[10px] pb-0.5">Fga. Elise Beatriz</div>
-                    <div className="text-[8px] text-gray-500 font-medium leading-normal">CRFa: 9-2207</div>
+                    <div className="font-black text-gray-900 leading-normal text-[10px] pb-0.5">
+                      {consolidatedReport.fonoaudiologia?.trim() || 'Fga. Elise Beatriz'}
+                    </div>
+                    {(consolidatedReport.fonoaudiologia?.trim() || 'Fga. Elise Beatriz') === 'Fga. Elise Beatriz' && (
+                      <div className="text-[8px] text-gray-500 font-medium leading-normal">CRFa: 9-2207</div>
+                    )}
                   </div>
                 </div>
 

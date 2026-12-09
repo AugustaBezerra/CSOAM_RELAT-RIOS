@@ -25,6 +25,7 @@ export const getEmptyDailyReport = (): DailyReport => {
     responsavel: 'Equipe de Atendimento',
     turno: 'Integral',
     medicoPlantao: 'dr_cleverson',
+    fonoaudiologia: 'Fga. Elise Beatriz',
     status: 'draft',
     atendimentos: {
       admissional: 0,
@@ -84,6 +85,7 @@ export const initialReportData: DailyReport = {
   responsavel: 'Rosineide Souza',
   turno: 'Integral',
   medicoPlantao: 'dr_cleverson',
+  fonoaudiologia: 'Fga. Elise Beatriz',
   status: 'finalized',
   atendimentos: {
     admissional: 31,

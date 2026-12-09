@@ -87,6 +87,11 @@ export function aggregateMonthlyReport(
 
   // Dias únicos computados
   const diasUnicos = Array.from(new Set(monthReports.map(r => r.data))).sort();
+  const fonoNames = Array.from(
+    new Set(
+      monthReports.map(r => (r.fonoaudiologia && r.fonoaudiologia.trim()) ? r.fonoaudiologia.trim() : 'Fga. Elise Beatriz')
+    )
+  );
 
   const consolidated: ConsolidatedMonthlyReport = {
     id: `consolidado_${targetMonthKey}`,
@@ -95,6 +100,7 @@ export function aggregateMonthlyReport(
     responsavel: 'Equipe Multidisciplinar CSOAM',
     turno: 'Integral (Consolidado Mensal)',
     medicoPlantao: 'ambos',
+    fonoaudiologia: fonoNames.join(' / '),
     status: 'finalized',
     monthKey: targetMonthKey,
     monthLabel: formatMonthDisplay(targetMonthKey),
