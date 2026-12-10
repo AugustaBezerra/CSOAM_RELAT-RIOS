@@ -913,12 +913,19 @@ export const ReportView: React.FC<ReportViewProps> = ({ report, onBackToEdit }) 
                     <span className="leading-normal">Fonoaudiologia</span>
                   </div>
                   <div className="py-2 px-1 text-center flex-1 flex flex-col justify-center">
-                    <div className="font-black text-gray-900 leading-normal text-[10px] pb-0.5">
-                      {report.fonoaudiologia?.trim() || 'Fga. Elise Beatriz'}
-                    </div>
-                    {(report.fonoaudiologia?.trim() || 'Fga. Elise Beatriz') === 'Fga. Elise Beatriz' && (
-                      <div className="text-[8px] text-gray-500 font-medium leading-normal">CRFa: 9-2207</div>
-                    )}
+                    {(() => {
+                      const fonoNome = report.fonoaudiologia !== undefined ? report.fonoaudiologia.trim() : 'Fga. Elise Beatriz';
+                      return (
+                        <>
+                          <div className="font-black text-gray-900 leading-normal text-[10px] pb-0.5 min-h-[15px]">
+                            {fonoNome}
+                          </div>
+                          {fonoNome === 'Fga. Elise Beatriz' && (
+                            <div className="text-[8px] text-gray-500 font-medium leading-normal">CRFa: 9-2207</div>
+                          )}
+                        </>
+                      );
+                    })()}
                   </div>
                 </div>
 

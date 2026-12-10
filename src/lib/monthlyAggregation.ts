@@ -89,7 +89,9 @@ export function aggregateMonthlyReport(
   const diasUnicos = Array.from(new Set(monthReports.map(r => r.data))).sort();
   const fonoNames = Array.from(
     new Set(
-      monthReports.map(r => (r.fonoaudiologia && r.fonoaudiologia.trim()) ? r.fonoaudiologia.trim() : 'Fga. Elise Beatriz')
+      monthReports
+        .map(r => (r.fonoaudiologia !== undefined ? r.fonoaudiologia.trim() : 'Fga. Elise Beatriz'))
+        .filter(Boolean)
     )
   );
 
