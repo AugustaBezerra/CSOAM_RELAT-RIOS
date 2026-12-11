@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import ChristmasDecorations from '@/components/Christmas/ChristmasDecorations';
 
 export const metadata: Metadata = {
   title: 'CSOAM | Produção Operacional Integrada',
@@ -17,6 +18,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <body className="antialiased selection:bg-[#8BCF27]/30 selection:text-[#006B35]">
+        <ChristmasDecorations />
         {children}
       </body>
     </html>
