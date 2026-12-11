@@ -84,7 +84,7 @@ export default function ChristmasDecorations() {
 
       {/* Camada de neve acumulada + pisca-pisca no topo */}
       <div
-        className="pointer-events-none fixed top-0 left-0 right-0 z-50 overflow-hidden"
+        className="pointer-events-none fixed top-0 left-0 right-0 z-[60] overflow-hidden"
         aria-hidden="true"
       >
         {/* Borda superior com efeito de gelo/neve em azul-gelo (visível no fundo branco) */}
@@ -160,7 +160,7 @@ export default function ChristmasDecorations() {
 
       {/* Fiozinho discreto de luzinhas na parte de baixo */}
       <div
-        className="pointer-events-none fixed bottom-0 left-0 right-0 z-40 overflow-hidden"
+        className="pointer-events-none fixed bottom-0 left-0 right-0 z-[60] overflow-hidden"
         aria-hidden="true"
       >
         <div className="flex justify-around items-end pb-0.5 px-4">
