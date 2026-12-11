@@ -87,36 +87,39 @@ export default function ChristmasDecorations() {
         className="pointer-events-none fixed top-0 left-0 right-0 z-50 overflow-hidden"
         aria-hidden="true"
       >
-        {/* Borda superior com efeito de neve acumulada */}
+        {/* Borda superior com efeito de gelo/neve em azul-gelo (visível no fundo branco) */}
         <div
           className="h-2.5 w-full"
           style={{
             background:
-              'linear-gradient(180deg, rgba(240,248,255,0.95) 0%, rgba(219,234,254,0.6) 60%, rgba(255,255,255,0) 100%)',
-            boxShadow: '0 2px 8px rgba(147, 197, 253, 0.35)',
+              'linear-gradient(180deg, rgba(147,197,253,0.9) 0%, rgba(191,219,254,0.55) 65%, rgba(255,255,255,0) 100%)',
+            boxShadow: '0 2px 8px rgba(59, 130, 246, 0.25)',
           }}
         />
-        {/* Fiozinho de pisca-pisca */}
-        <div className="flex justify-around items-start -mt-1 px-2">
-          {Array.from({ length: 18 }).map((_, idx) => {
-            const color = LIGHT_COLORS[idx % LIGHT_COLORS.length];
-            return (
-              <span
-                key={idx}
-                className="inline-block w-2 h-2.5 rounded-full"
-                style={{
-                  backgroundColor: color,
-                  boxShadow: `0 0 8px 2px ${color}`,
-                  animation: `twinkle ${1.4 + (idx % 3) * 0.5}s ease-in-out infinite`,
-                  animationDelay: `${(idx % 5) * 0.25}s`,
-                }}
-              />
-            );
-          })}
+        {/* Fiozinho verde de pinheiro + pisca-pisca */}
+        <div className="relative -mt-1">
+          <div className="h-0.5 w-full bg-emerald-700/80" />
+          <div className="flex justify-around items-start -mt-0.5 px-2">
+            {Array.from({ length: 18 }).map((_, idx) => {
+              const color = LIGHT_COLORS[idx % LIGHT_COLORS.length];
+              return (
+                <span
+                  key={idx}
+                  className="inline-block w-2.5 h-3 rounded-full border border-black/15"
+                  style={{
+                    backgroundColor: color,
+                    boxShadow: `0 0 8px 2px ${color}`,
+                    animation: `twinkle ${1.4 + (idx % 3) * 0.5}s ease-in-out infinite`,
+                    animationDelay: `${(idx % 5) * 0.25}s`,
+                  }}
+                />
+              );
+            })}
+          </div>
         </div>
       </div>
 
-      {/* Flocos de neve caindo */}
+      {/* Flocos de neve caindo em azul-gelo */}
       {snowEnabled && (
         <div
           className="pointer-events-none fixed inset-0 z-40 overflow-hidden"
@@ -125,17 +128,32 @@ export default function ChristmasDecorations() {
           {snowflakes.map((flake) => (
             <div
               key={flake.id}
-              className="absolute -top-4 rounded-full bg-white"
+              className="absolute -top-6 select-none"
               style={{
                 left: `${flake.left}%`,
-                width: `${flake.size}px`,
-                height: `${flake.size}px`,
-                opacity: flake.opacity,
-                boxShadow: '0 0 6px rgba(186, 230, 253, 0.9)',
+                opacity: Math.min(flake.opacity + 0.2, 0.9),
                 animation: `snowfall ${flake.duration}s linear infinite`,
                 animationDelay: `${flake.delay}s`,
               }}
-            />
+            >
+              {flake.id % 3 === 0 ? (
+                <span
+                  className="text-sky-400 drop-shadow-[0_0_2px_rgba(56,189,248,0.6)]"
+                  style={{ fontSize: `${flake.size * 2.2}px` }}
+                >
+                  ❄️
+                </span>
+              ) : (
+                <div
+                  className="rounded-full bg-sky-400"
+                  style={{
+                    width: `${flake.size + 1}px`,
+                    height: `${flake.size + 1}px`,
+                    boxShadow: '0 0 6px rgba(56, 189, 248, 0.75)',
+                  }}
+                />
+              )}
+            </div>
           ))}
         </div>
       )}
