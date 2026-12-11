@@ -158,6 +158,31 @@ export default function ChristmasDecorations() {
         </div>
       )}
 
+      {/* Fiozinho discreto de luzinhas na parte de baixo */}
+      <div
+        className="pointer-events-none fixed bottom-0 left-0 right-0 z-40 overflow-hidden"
+        aria-hidden="true"
+      >
+        <div className="flex justify-around items-end pb-0.5 px-4">
+          {Array.from({ length: 16 }).map((_, idx) => {
+            const color = LIGHT_COLORS[(idx + 2) % LIGHT_COLORS.length];
+            return (
+              <span
+                key={idx}
+                className="inline-block w-2 h-2 rounded-full border border-black/10"
+                style={{
+                  backgroundColor: color,
+                  boxShadow: `0 0 6px 1px ${color}`,
+                  animation: `twinkle ${1.6 + (idx % 3) * 0.45}s ease-in-out infinite`,
+                  animationDelay: `${(idx % 4) * 0.3}s`,
+                }}
+              />
+            );
+          })}
+        </div>
+        <div className="h-0.5 w-full bg-emerald-700/70" />
+      </div>
+
       {/* Papai Noel interativo + controle de neve no canto inferior direito */}
       <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2">
         {santaMessage && (
